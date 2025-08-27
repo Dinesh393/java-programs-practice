@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="devops.css">
+    <title>Registration Form</title>
+</head>
+<body>
+    <div class="Registration">
+        <h1>Registration Form</h1>
+        <form id="registrationForm" onsubmit="return validateForm(event)">
+            <input type="email" id="email" placeholder="Enter Email" required></br>
+            <input type="text" id="username" placeholder="Enter Username" required></br>
+            <input type="password" id="password" placeholder="Enter Password" required></br>
+            <input type="password" id="confirmPassword" placeholder="Confirm Password" required></br>
+            <div id="passwordError" style="color: red; display: none;">Passwords do not match!</div>
+            <input type="submit" value="Submit">
+        </form>
+    </div>
+
+    <script>
+        function validateForm(event) {
+            event.preventDefault();
+            
+            const email = document.getElementById('email').value;
+            const username = document.getElementById('username').value;
+            const password = document.getElementById('password').value;
+            const confirmPassword = document.getElementById('confirmPassword').value;
+            const passwordError = document.getElementById('passwordError');
+
+            // Reset error message
+            passwordError.style.display = 'none';
+
+            // Check if passwords match
+            if (password !== confirmPassword) {
+                passwordError.style.display = 'block';
+                return false;
+            }
+
+            // If validation passes, you can submit the form
+            alert('Registration successful!');
+            document.getElementById('registrationForm').reset();
+            return false;
+        }
+    </script>
+</body>
+</html>

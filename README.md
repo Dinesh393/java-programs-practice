@@ -1,2 +1,3 @@
-﻿# These are basic problems I've practiced in Java
+﻿# These are problems I've practiced and solved in Java
+
 
